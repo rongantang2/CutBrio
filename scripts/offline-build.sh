@@ -13,7 +13,7 @@ cp -L /usr/share/doc/mingw-w64-x86-64-dev/copyright "$src/mingw-copyright"
 cp -L /usr/share/doc/gcc-mingw-w64-x86-64-posix/copyright "$src/gcc-copyright"
 cd "$src"
 if ! test -f SHA256SUMS; then
-  for package in lame x264 zimg rubberband fribidi harfbuzz freetype libass zlib; do
+  for package in lame x264 zimg rubberband fribidi harfbuzz freetype libass zlib x265 opus libwebp; do
     apt-get source --download-only --only-source "$package"
     main=$(find . -maxdepth 1 -name "${package}_*.orig.tar.*" ! -name "*.asc" | head -1)
     if [[ $package =~ ^(freetype|harfbuzz|zlib)$ ]]; then
@@ -26,6 +26,12 @@ if ! test -f SHA256SUMS; then
   curl -fsSL --retry 4 https://ffmpeg.org/releases/ffmpeg-9.1.tar.xz -o ffmpeg.tar
   mkdir -p "$root/work/archive-metadata"
   mv ./*_* "$root/work/archive-metadata/"
+  grab() { curl -fsSL --retry 4 "https://codeload.github.com/$2/tar.gz/refs/tags/$3" -o "$1.tar"; }
+  grab vulkan KhronosGroup/Vulkan-Headers v1.4.321
+  grab glslang KhronosGroup/glslang 15.3.0
+  grab placebo haasn/libplacebo v7.360.0
+  grab nvcodec FFmpeg/nv-codec-headers n12.2.72.0
+  grab fast_float fastfloat/fast_float v8.0.2
   sha256sum *.tar > SHA256SUMS
 fi
 echo '1a4d394ae63d190a526cd052eb4415c156b5c5e2df37efab41a7de0b8fde2433  ffmpeg.tar' | sha256sum -c
@@ -63,6 +69,28 @@ meson_build() {
   ninja -C out -j "$jobs" install
 }
 echo "::group::Building dependencies"
+cm_cross() {
+  cmake -S "$1" -B "$2" -G Ninja -DCMAKE_SYSTEM_NAME=Windows -DCMAKE_BUILD_TYPE=Release -DCMAKE_C_COMPILER="$CC" -DCMAKE_CXX_COMPILER="$CXX" -DCMAKE_RC_COMPILER="$triplet-windres" -DCMAKE_INSTALL_PREFIX="$prefix" -DBUILD_SHARED_LIBS=OFF "${@:3}"
+  cmake --build "$2" -j "$jobs"
+  cmake --install "$2"
+}
+make -C nvcodec install PREFIX="$prefix"
+cp -r vulkan/include/* "$prefix/include/"
+printf 'Name: vulkan\nDescription: headers\nVersion: 1.4.321\nCflags: -I%s/include\n' "$prefix" > "$PKG_CONFIG_LIBDIR/vulkan.pc"
+cm_cross glslang glslang/out -DENABLE_GLSLANG_BINARIES=OFF -DENABLE_OPT=OFF -DENABLE_HLSL=OFF -DBUILD_TESTING=OFF -DGLSLANG_TESTS=OFF -DENABLE_PCH=OFF
+cp -r fast_float/include placebo/3rdparty/fast_float/
+ln -s "$(command -v "$triplet-dlltool")" "$root/work/dlltool"
+export PATH="$root/work:$PATH"
+sed -i "/^if host_machine.system() == 'windows' and mingw32/,/^endif/d" placebo/src/meson.build
+(cd placebo && meson_build -Dprefer_static=true -Dglslang=enabled -Dvulkan=enabled -Ddovi=enabled -Ddemos=false -Dvulkan-registry="$root/work/vulkan/registry/vk.xml" -Dc_args="-I$prefix/include" -Dcpp_args="-I$prefix/include" -Dcpp_link_args="-L$prefix/lib" -Dc_link_args="-L$prefix/lib")
+sed -i '/^Libs:/cLibs: -L'"$prefix"'/lib -lplacebo -lglslang-default-resource-limits -lSPIRV -lglslang -lshlwapi -lstdc++ -lwinpthread' "$prefix/lib/pkgconfig/libplacebo.pc"
+sed -i '/^Libs.private:/d' "$prefix/lib/pkgconfig/libplacebo.pc"
+(cd opus && ./configure "${common[@]}" --disable-doc --disable-extra-programs && make -s && make -s install)
+(cd libwebp && ./configure "${common[@]}" --disable-gl --disable-sdl --disable-png --disable-jpeg --disable-tiff --disable-gif && make -s && make -s install)
+cm_cross x265/source x265/out -DENABLE_SHARED=OFF -DENABLE_CLI=OFF -DENABLE_ASSEMBLY=ON -DENABLE_LIBNUMA=OFF -DENABLE_HDR10_PLUS=OFF
+sed -i '/^Libs.private:/cLibs.private: -lstdc++ -lwinpthread' "$prefix/lib/pkgconfig/x265.pc"
+echo "::endgroup::"
+echo "::group::Base dependencies" 
 (cd lame && ./configure "${common[@]}" --disable-frontend --disable-decoder --disable-mp3x --disable-mp3rtp --disable-nasm && make -s && make -s install)
 (cd rubberband
   "$CXX" -O3 -I. -std=c++17 -DNDEBUG -c single/RubberBandSingle.cpp -o single.o
@@ -82,7 +110,7 @@ cd ffmpeg
 ./configure --enable-cross-compile --arch=x86_64 --target-os=mingw32 --cross-prefix="$triplet-" \
   --cc="$CC" --cxx="$CXX" --pkg-config=pkg-config --pkg-config-flags=--static \
   --extra-cflags="-I$prefix/include" --extra-ldflags="-L$prefix/lib -static -static-libgcc -static-libstdc++" \
-  --extra-libs="-lstdc++ -lwinpthread" --disable-autodetect --disable-network --disable-doc --disable-programs \
+  --extra-libs="-lstdc++ -lwinpthread" --disable-autodetect --enable-network --enable-schannel --enable-libx265 --enable-libopus --enable-libwebp --enable-vulkan --enable-libplacebo --enable-ffnvcodec --enable-nvenc --enable-nvdec --enable-cuvid --enable-d3d11va --enable-dxva2 --enable-mediafoundation --disable-doc --disable-programs \
   --disable-static --enable-shared --disable-debug --enable-gpl --enable-version3 --enable-zlib \
   --enable-libmp3lame --enable-libass --enable-librubberband --enable-libx264 --enable-libzimg --disable-pthreads --enable-w32threads
 make -s
@@ -92,7 +120,7 @@ for file in "$dest"/*.dll; do
   echo "$(basename "$file")"
   "$triplet-objdump" -p "$file" | grep 'DLL Name'
 done | tee "$src/imports.txt"
-for p in lame x264 zimg rubberband fribidi harfbuzz freetype libass zlib; do
+for p in nvcodec vulkan glslang placebo fast_float lame x264 zimg rubberband fribidi harfbuzz freetype libass zlib x265 opus libwebp; do
   mkdir -p "$src/licenses/$p"
   find "../$p" -maxdepth 1 -type f \( -iname 'COPYING*' -o -iname 'LICENSE*' -o -iname 'NOTICE*' \) -exec cp {} "$src/licenses/$p" \;
 done
