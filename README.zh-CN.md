@@ -4,7 +4,11 @@
 
 从哪里切镜头、字幕怎么排，到什么时候插入配图，你都可以在自己的 Skill 里设定。Codex 根据这些规则调用 CutBrio，在 Windows 本地完成剪辑，保留可继续修改的多轨工程。
 
-[English](README.md) · [下载 Windows x64](https://github.com/rongantang2/CutBrio/releases/download/v0.7.1/CutBrio-0.7.1-windows-x64-setup.zip) · [安装与排错](docs/Install.md) · [操作手册](GUIDE.zh-CN.md) · [中文调用示例](docs/调用.md)
+**[推荐下载 Windows x64 离线版 · 42.2 MB](https://github.com/rongantang2/CutBrio/releases/download/v0.7.1/CutBrio-0.7.1-windows-x64-offline.zip)** · [对应源码](https://github.com/rongantang2/CutBrio/releases/download/v0.7.1/CutBrio-0.7.1-offline-source.zip) · [SHA-256](https://github.com/rongantang2/CutBrio/releases/download/v0.7.1/SHA256SUMS-offline.txt)
+
+已内置 FFmpeg 9.1，解压即可本地剪辑。HDR 转 SDR 使用 CPU。需要 libplacebo GPU 色彩转换或其他扩展编解码器时，可选[联网安装版](https://github.com/rongantang2/CutBrio/releases/download/v0.7.1/CutBrio-0.7.1-windows-x64-setup.zip)。Codex 登录和模型服务可能需要网络。
+
+[English](README.md) · [安装与排错](docs/Install.md) · [操作手册](GUIDE.zh-CN.md) · [中文调用示例](docs/调用.md)
 
 [![一句话让 AI 剪片，三张图加一段音乐](docs/media/cutbrio-demo.png)](https://github.com/rongantang2/CutBrio/releases/download/v0.7.0/CutBrio-0.7.0-demo.mp4)
 
@@ -18,15 +22,15 @@ Codex 等 MCP 客户端负责理解要求和选择剪法。CutBrio 在本机执�
 
 ### 第一次试剪
 
-1. 下载发行附件 **CutBrio-0.7.1-windows-x64-setup.zip**，完整解压到可写目录。GitHub 自动生成的 Source code 只供开发使用。
-2. 双击 **Setup.cmd**。安装包约 24 MB，首次安装还要下载约 155 MB，总计约 179 MB。下载中断可再次双击续传。需要给离线电脑安装时，在联网电脑双击 **生成离线包.cmd**，把生成的完整 ZIP 带到另一台电脑解压。[详细说明](docs/Install.md)
-3. 双击 **运行自检.cmd**，打开新建目录中的 `Demo.mp4` 和 `frame.png`。全程使用程序生成的素材。
+1. 下载[离线版 ZIP](https://github.com/rongantang2/CutBrio/releases/download/v0.7.1/CutBrio-0.7.1-windows-x64-offline.zip)，校验后完整解压到可写目录。无需另装 FFmpeg、Python 或 Skill。
+2. 双击 **运行自检.cmd**，打开新建目录中的 Demo.mp4 和 frame.png，检查画面和声音。
+3. 双击 **接入Codex.cmd**，按下方说明接入。仅使用命令行的用户可跳过此步。
 
 ### 把 CutBrio 接到 Codex
 
 直接通过 MCP 或命令行使用 CutBrio，无需另装 Skill。你也可以让 Codex 按自己的 Skill 执行剪辑。[旧工程迁移说明](docs/Migration.md)
 
-双击 **接入Codex.cmd**。它会检查安装并调用 Codex CLI 完成注册。遇到已有的不同配置会先询问。重启 Codex，新建对话，在新的空工作目录里试用下面的提示词。
+接入脚本会检查安装并调用 Codex CLI 完成注册。遇到已有的不同配置会先询问。重启 Codex，新建对话，在新的空工作目录里试用下面的提示词。
 
 > 请先调用 cutbrio_doctor，确认 CutBrio 已就绪。用 cutbrio_demo 在当前目录新建“试剪”工程，检查时间线。从第 50 帧开始，把画中画改成椭圆，在 36 帧内将缩放从 0.32 平滑增至 0.53，保持背景和声音不变。请给我看第 42、46、49、50、51、75 帧修改前后的对比图，保留旧版，等我确认再导出修改版。
 

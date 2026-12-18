@@ -4,7 +4,11 @@
 
 Use your own Skills to tell Codex when to cut, how to style captions and where to add cutaways. Codex uses CutBrio to edit locally on Windows and gives you a multitrack timeline you can keep refining.
 
-[简体中文](README.zh-CN.md) · [Download for Windows x64](https://github.com/rongantang2/CutBrio/releases/download/v0.7.1/CutBrio-0.7.1-windows-x64-setup.zip) · [Setup & offline install](docs/Install.md) · [Build from source](docs/Build.md)
+**[Recommended · Windows x64 offline ZIP · 42.2 MB](https://github.com/rongantang2/CutBrio/releases/download/v0.7.1/CutBrio-0.7.1-windows-x64-offline.zip)** · [Matching source](https://github.com/rongantang2/CutBrio/releases/download/v0.7.1/CutBrio-0.7.1-offline-source.zip) · [SHA-256](https://github.com/rongantang2/CutBrio/releases/download/v0.7.1/SHA256SUMS-offline.txt)
+
+Includes FFmpeg 9.1 for local editing. HDR conversion uses the CPU. For libplacebo GPU color processing or additional codecs, choose the [online installer](https://github.com/rongantang2/CutBrio/releases/download/v0.7.1/CutBrio-0.7.1-windows-x64-setup.zip). Codex login and model services may require a connection.
+
+[简体中文](README.zh-CN.md) · [Setup & offline install](docs/Install.md) · [Build from source](docs/Build.md)
 
 [![Codex edits three space images to music in CutBrio](docs/media/cutbrio-demo.png)](https://github.com/rongantang2/CutBrio/releases/download/v0.7.0/CutBrio-0.7.0-demo.mp4)
 
@@ -18,8 +22,8 @@ CutBrio gives Codex and other MCP clients tools to inspect footage, edit a multi
 
 ### Try it on generated footage
 
-1. Download **CutBrio-0.7.1-windows-x64-setup.zip** from Releases. Extract the entire folder to a writable location.
-2. Run **Setup.cmd** once. The ~24 MB ZIP needs ~155 MB of additional downloads. Run Setup again to resume. To prepare a complete ZIP on a connected PC for offline use, double-click **生成离线包.cmd**. [Installation details](docs/Install.md).
+1. Download the [offline ZIP](https://github.com/rongantang2/CutBrio/releases/download/v0.7.1/CutBrio-0.7.1-windows-x64-offline.zip), verify it and extract the entire folder to a writable location.
+2. Run **运行自检.cmd** to generate a local video and preview image. No separate Python or FFmpeg installation is needed.
 3. Open PowerShell in the extracted directory. Choose a fresh output folder.
 
 ```powershell

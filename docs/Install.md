@@ -2,6 +2,21 @@
 
 [English instructions below](#english)
 
+## 离线版（推荐）
+
+**[推荐下载 Windows x64 离线版 · 42.2 MB](https://github.com/rongantang2/CutBrio/releases/download/v0.7.1/CutBrio-0.7.1-windows-x64-offline.zip)** · [对应源码](https://github.com/rongantang2/CutBrio/releases/download/v0.7.1/CutBrio-0.7.1-offline-source.zip) · [SHA-256](https://github.com/rongantang2/CutBrio/releases/download/v0.7.1/SHA256SUMS-offline.txt)
+
+已内置 FFmpeg 9.1，解压即可本地剪辑。HDR 转 SDR 使用 CPU。需要 libplacebo GPU 色彩转换或其他扩展编解码器时，可选[联网安装版](https://github.com/rongantang2/CutBrio/releases/download/v0.7.1/CutBrio-0.7.1-windows-x64-setup.zip)。Codex 登录和模型服务可能需要网络。
+
+1. 在 PowerShell 运行 `Get-FileHash .\CutBrio-0.7.1-windows-x64-offline.zip -Algorithm SHA256`，核对离线版清单里的同名文件。
+2. 完整解压到可写目录，双击 **运行自检.cmd**，检查新建的 Demo.mp4 和 frame.png。
+3. 已安装 Codex CLI 时双击 **接入Codex.cmd**，重启 Codex，在新对话要求调用 cutbrio_doctor。也可以[手工配置](../README.zh-CN.md)。无需运行 Setup.cmd。
+4. Windows x64 程序未签名。升级时使用新目录，不要将不同构建的 DLL 混在一起。见[分发说明](../THIRD_PARTY.md)。
+
+## 联网安装版
+
+以下步骤仅适用于以 `-setup.zip` 结尾的附件。
+
 请从 [Releases](https://github.com/rongantang2/CutBrio/releases/latest) 获取 `CutBrio-0.7.1-windows-x64-setup.zip` 和 `SHA256SUMS.txt`。在下载目录执行以下命令，核对输出与清单中同名文件一致。
 
 ```powershell
@@ -13,7 +28,7 @@ Get-FileHash .\CutBrio-0.7.1-windows-x64-setup.zip -Algorithm SHA256
 3. 双击 `运行自检.cmd` 或打开 PowerShell 执行 `.\CutBrio.exe demo ".\Trial"`。目录必须是新的。工程可用 `.\CutBrio.exe inspect ".\Trial\Demo.cutbrio" --section clips` 查看。
 4. 双击 **接入Codex.cmd**，重启 Codex，新开对话调用 `cutbrio_doctor`。确认返回 0.7.1。若已有不同的同名服务，输入 YES 才会替换该项。有自定义参数、权限或超时设置时，建议取消并[手动更新路径](../README.zh-CN.md)。升级请解压到新目录，在副本中打开旧工程。
 
-### 给离线电脑准备完整 ZIP
+### 用联网安装版生成自用离线副本
 
 在联网电脑的原始解压目录双击 **生成离线包.cmd**。两个归档共约 155 MB，和 Setup 共用缓存。完成后程序目录旁会出现以 `-offline.zip` 结尾的压缩包。它仅包含已核对的发行文件和从已验证归档提取的七个库，不加入本机工程、设置或新增音效。请保留原始程序目录名，重做前移走旧的离线包。将 ZIP 带到自己的离线电脑，完整解压，直接运行自检和接入步骤。该包供本机和自有设备使用，分享项目请使用 O10。[第三方说明](../THIRD_PARTY.md)
 
@@ -39,6 +54,12 @@ Get-FileHash .\CutBrio-0.7.1-windows-x64-setup.zip -Algorithm SHA256
 - 不要将自用音效、工程、带路径的日志和安装后的运行目录提交到仓库。卸载前自行备份工程和素材。
 
 ## English
+
+**[Recommended · Windows x64 offline ZIP · 42.2 MB](https://github.com/rongantang2/CutBrio/releases/download/v0.7.1/CutBrio-0.7.1-windows-x64-offline.zip)** · [Matching source](https://github.com/rongantang2/CutBrio/releases/download/v0.7.1/CutBrio-0.7.1-offline-source.zip) · [SHA-256](https://github.com/rongantang2/CutBrio/releases/download/v0.7.1/SHA256SUMS-offline.txt)
+
+Includes FFmpeg 9.1 for local editing. HDR conversion uses the CPU. For libplacebo GPU color processing or additional codecs, choose the [online installer](https://github.com/rongantang2/CutBrio/releases/download/v0.7.1/CutBrio-0.7.1-windows-x64-setup.zip). Codex login and model services may require a connection. Verify against SHA256SUMS-offline.txt, extract into a new writable directory, run **运行自检.cmd**, then **接入Codex.cmd**. Restart Codex and check cutbrio_doctor. Both builds are unsigned.
+
+### Online installer only
 
 Download the setup ZIP and SHA256SUMS.txt from Releases. Use the PowerShell command above to verify the ZIP. Extract the entire folder to a writable local path. Use Windows x64 with .NET Framework 4.x and the system tar.exe and curl.exe. This build is unsigned.
 
