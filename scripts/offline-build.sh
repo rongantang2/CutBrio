@@ -13,7 +13,7 @@ cp -L /usr/share/doc/mingw-w64-x86-64-dev/copyright "$src/mingw-copyright"
 cp -L /usr/share/doc/gcc-mingw-w64-x86-64-posix/copyright "$src/gcc-copyright"
 cd "$src"
 if ! test -f SHA256SUMS; then
-  for package in lame x264 zimg rubberband fribidi harfbuzz freetype libass zlib x265 opus libwebp; do
+  for package in lame x264 zimg rubberband fribidi harfbuzz freetype libass zlib x265 opus libwebp libvpx dav1d lcms2; do
     apt-get source --download-only --only-source "$package"
     main=$(find . -maxdepth 1 -name "${package}_*.orig.tar.*" ! -name "*.asc" | head -1)
     if [[ $package =~ ^(freetype|harfbuzz|zlib)$ ]]; then
@@ -27,6 +27,7 @@ if ! test -f SHA256SUMS; then
   mkdir -p "$root/work/archive-metadata"
   mv ./*_* "$root/work/archive-metadata/"
   grab() { curl -fsSL --retry 4 "https://codeload.github.com/$2/tar.gz/refs/tags/$3" -o "$1.tar"; }
+  grab spirv KhronosGroup/SPIRV-Headers vulkan-sdk-1.4.321.0
   grab vulkan KhronosGroup/Vulkan-Headers v1.4.321
   grab glslang KhronosGroup/glslang 15.3.0
   grab placebo haasn/libplacebo v7.360.0
@@ -75,7 +76,7 @@ cm_cross() {
   cmake --install "$2"
 }
 make -C nvcodec install PREFIX="$prefix"
-cp -r vulkan/include/* "$prefix/include/"
+cp -r spirv/include/* vulkan/include/* "$prefix/include/"
 printf 'Name: vulkan\nDescription: headers\nVersion: 1.4.321\nCflags: -I%s/include\n' "$prefix" > "$PKG_CONFIG_LIBDIR/vulkan.pc"
 cm_cross glslang glslang/out -DENABLE_GLSLANG_BINARIES=OFF -DENABLE_OPT=OFF -DENABLE_HLSL=OFF -DBUILD_TESTING=OFF -DGLSLANG_TESTS=OFF -DENABLE_PCH=OFF
 cp -r fast_float/include placebo/3rdparty/fast_float/
@@ -86,6 +87,9 @@ sed -i "s/cxx.find_library('glslang',/cxx.find_library('glslang', dirs: vulkan_l
 (cd placebo && meson_build -Dvulkan-sdk="$prefix" -Dprefer_static=true -Dglslang=enabled -Dvulkan=enabled -Ddovi=enabled -Ddemos=false -Dvulkan-registry="$root/work/vulkan/registry/vk.xml" -Dc_args="-I$prefix/include" -Dcpp_args="-I$prefix/include" -Dcpp_link_args="-L$prefix/lib" -Dc_link_args="-L$prefix/lib")
 sed -i '/^Libs:/cLibs: -L'"$prefix"'/lib -lplacebo -lglslang-default-resource-limits -lSPIRV -lglslang -lshlwapi -lstdc++ -lwinpthread' "$prefix/lib/pkgconfig/libplacebo.pc"
 sed -i '/^Libs.private:/d' "$prefix/lib/pkgconfig/libplacebo.pc"
+(cd dav1d && meson_build -Denable_tools=false -Denable_tests=false -Denable_examples=false)
+(cd libvpx && CROSS="$triplet-" ./configure --target=x86_64-win64-gcc --prefix="$prefix" --disable-examples --disable-tools --disable-docs --disable-unit-tests --enable-vp9-highbitdepth --as=nasm && make -s && make -s install)
+(cd lcms2 && ./configure "${common[@]}" --without-jpeg --without-tiff && make -s && make -s install)
 (cd opus && ./configure "${common[@]}" --disable-doc --disable-extra-programs && make -s && make -s install)
 (cd libwebp && ./configure "${common[@]}" --disable-gl --disable-sdl --disable-png --disable-jpeg --disable-tiff --disable-gif && make -s && make -s install)
 cm_cross x265/source x265/out -DENABLE_SHARED=OFF -DENABLE_CLI=OFF -DENABLE_ASSEMBLY=ON -DENABLE_LIBNUMA=OFF -DENABLE_HDR10_PLUS=OFF
@@ -111,7 +115,7 @@ cd ffmpeg
 ./configure --enable-cross-compile --arch=x86_64 --target-os=mingw32 --cross-prefix="$triplet-" \
   --cc="$CC" --cxx="$CXX" --pkg-config=pkg-config --pkg-config-flags=--static \
   --extra-cflags="-I$prefix/include" --extra-ldflags="-L$prefix/lib -static -static-libgcc -static-libstdc++" \
-  --extra-libs="-lstdc++ -lwinpthread" --disable-autodetect --enable-network --enable-schannel --enable-libx265 --enable-libopus --enable-libwebp --enable-vulkan --enable-libplacebo --enable-ffnvcodec --enable-nvenc --enable-nvdec --enable-cuvid --enable-d3d11va --enable-dxva2 --enable-mediafoundation --disable-doc --disable-programs \
+  --extra-libs="-lstdc++ -lwinpthread" --disable-autodetect --enable-libfribidi --enable-libharfbuzz --enable-libfreetype --enable-libvpx --enable-libdav1d --enable-lcms2 --enable-network --enable-schannel --enable-libx265 --enable-libopus --enable-libwebp --enable-vulkan --enable-libplacebo --enable-ffnvcodec --enable-nvenc --enable-nvdec --enable-cuvid --enable-d3d11va --enable-dxva2 --enable-mediafoundation --disable-doc --disable-programs \
   --disable-static --enable-shared --disable-debug --enable-gpl --enable-version3 --enable-zlib \
   --enable-libmp3lame --enable-libass --enable-librubberband --enable-libx264 --enable-libzimg --disable-pthreads --enable-w32threads
 make -s
@@ -121,7 +125,7 @@ for file in "$dest"/*.dll; do
   echo "$(basename "$file")"
   "$triplet-objdump" -p "$file" | grep 'DLL Name'
 done | tee "$src/imports.txt"
-for p in nvcodec vulkan glslang placebo fast_float lame x264 zimg rubberband fribidi harfbuzz freetype libass zlib x265 opus libwebp; do
+for p in spirv nvcodec vulkan glslang placebo fast_float lame x264 zimg rubberband fribidi harfbuzz freetype libass zlib x265 opus libwebp libvpx dav1d lcms2; do
   mkdir -p "$src/licenses/$p"
   find "../$p" -maxdepth 1 -type f \( -iname 'COPYING*' -o -iname 'LICENSE*' -o -iname 'NOTICE*' \) -exec cp {} "$src/licenses/$p" \;
 done

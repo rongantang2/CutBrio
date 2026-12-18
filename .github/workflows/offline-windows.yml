@@ -22,7 +22,7 @@ jobs:
         run: |
           sudo sed -i 's/^Types: deb$/Types: deb deb-src/' /etc/apt/sources.list.d/ubuntu.sources
           sudo apt-get update -qq
-          sudo apt-get install -y --no-install-recommends gcc-mingw-w64-x86-64-posix g++-mingw-w64-x86-64-posix autoconf automake libtool nasm pkg-config meson ninja-build gettext ccache cmake python3-jinja2
+          sudo apt-get install -y --no-install-recommends gcc-mingw-w64-x86-64-posix g++-mingw-w64-x86-64-posix autoconf automake libtool nasm pkg-config meson ninja-build gettext ccache cmake python3-jinja2 glslc
           mkdir -p "$HOME/ccwrap" "$HOME/.cache/ccache"
           for c in gcc-posix g++-posix gcc g++; do
             ln -s /usr/bin/ccache "$HOME/ccwrap/x86_64-w64-mingw32-$c"
