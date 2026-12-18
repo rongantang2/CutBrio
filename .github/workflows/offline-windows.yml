@@ -13,13 +13,25 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
+      - uses: actions/cache/restore@v4
+        with:
+          path: ~/.cache/ccache
+          key: win-lib-1-${{ github.run_id }}
+          restore-keys: win-lib-1-
       - name: Install cross compiler
         run: |
           sudo sed -i 's/^Types: deb$/Types: deb deb-src/' /etc/apt/sources.list.d/ubuntu.sources
           sudo apt-get update -qq
-          sudo apt-get install -y --no-install-recommends gcc-mingw-w64-x86-64-posix g++-mingw-w64-x86-64-posix autoconf automake libtool nasm pkg-config meson ninja-build gettext
+          sudo apt-get install -y --no-install-recommends gcc-mingw-w64-x86-64-posix g++-mingw-w64-x86-64-posix autoconf automake libtool nasm pkg-config meson ninja-build gettext ccache
+          echo "/usr/lib/ccache" >> $GITHUB_PATH
+          ccache --set-config=max_size=1G
       - name: Build libraries from source
         run: bash scripts/offline-build.sh
+      - uses: actions/cache/save@v4
+        if: always()
+        with:
+          path: ~/.cache/ccache
+          key: win-lib-1-${{ github.run_id }}
       - name: Diagnostics
         if: failure()
         run: |

@@ -19,7 +19,8 @@ if ! test -f SHA256SUMS; then
     mv "$main" "$package.tar"
   done
   curl -fsSL --retry 4 https://ffmpeg.org/releases/ffmpeg-9.1.tar.xz -o ffmpeg.tar
-  find . -maxdepth 1 -type f -name '*_*' ! -name '*.tar' -delete
+  mkdir -p "$root/work/archive-metadata"
+  mv ./*_* "$root/work/archive-metadata/"
   sha256sum *.tar > SHA256SUMS
 fi
 echo '1a4d394ae63d190a526cd052eb4415c156b5c5e2df37efab41a7de0b8fde2433  ffmpeg.tar' | sha256sum -c
@@ -53,15 +54,10 @@ cpu = 'x86_64'
 endian = 'little'
 EOF
 meson_build() {
-  meson setup out --prefix="$prefix" --libdir=lib --cross-file=../cross.ini --buildtype=release -Ddefault_library=static -Dauto_features=disabled "$@"
+  meson setup out --prefix="$prefix" --libdir=lib --cross-file=../cross.ini --buildtype=release -Doptimization=2 -Ddefault_library=static -Dauto_features=disabled "$@"
   ninja -C out -j "$jobs" install
 }
 echo "::group::Building dependencies"
-(cd zlib && CHOST="$triplet" ./configure --static --prefix="$prefix" && make -s install)
-(cd fribidi && meson_build -Ddocs=false -Dtests=false -Dbin=false)
-(cd harfbuzz && meson_build)
-(cd freetype && ./configure "${common[@]}" --without-bzip2 --without-png --without-harfbuzz --without-brotli && make -s && make -s install)
-(cd libass && { test -f configure || autoreconf -fi; } && ./configure "${common[@]}" --disable-fontconfig --enable-directwrite && make -s && make -s install)
 (cd rubberband
   "$CXX" -O3 -I. -std=c++17 -DNDEBUG -c single/RubberBandSingle.cpp -o single.o
   "$AR" rcs "$prefix/lib/librubberband.a" single.o
@@ -70,6 +66,11 @@ echo "::group::Building dependencies"
 )
 (cd zimg && { test -f configure || autoreconf -fi; } && ./configure "${common[@]}" && make -s && make -s install)
 (cd x264 && ./configure --host="$triplet" --cross-prefix="$triplet-" --enable-static --disable-cli --disable-opencl --prefix="$prefix" && make -s && make -s install)
+(cd zlib && CHOST="$triplet" ./configure --static --prefix="$prefix" && make -s install)
+(cd fribidi && meson_build -Ddocs=false -Dtests=false -Dbin=false)
+(cd harfbuzz && meson_build -Dtests=disabled -Dutilities=disabled)
+(cd freetype && ./configure "${common[@]}" --without-bzip2 --without-png --without-harfbuzz --without-brotli && make -s && make -s install)
+(cd libass && { test -f configure || autoreconf -fi; } && ./configure "${common[@]}" --disable-fontconfig --enable-directwrite && make -s && make -s install)
 echo "::endgroup::"
 cd ffmpeg
 ./configure --enable-cross-compile --arch=x86_64 --target-os=mingw32 --cross-prefix="$triplet-" \
