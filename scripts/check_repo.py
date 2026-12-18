@@ -33,7 +33,7 @@ for name in files:
 for name,count in [("catalog",306),("presets",200)]:
     if len(json.loads((ROOT/"cutbrio"/(name+".json")).read_text("utf8"))) != count:
         errors.append("unexpected count: "+name)
-for need in ("LICENSE","README.md","README.zh-CN.md","THIRD_PARTY.md","Setup.cmd","SECURITY.md"):
+for need in ("LICENSE","README.md","README.zh-CN.md","THIRD_PARTY.md","Setup.cmd","接入Codex.cmd","生成离线包.cmd","SECURITY.md"):
     if need not in files:
         errors.append("not tracked: "+need)
 if errors:

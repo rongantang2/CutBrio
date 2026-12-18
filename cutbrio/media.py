@@ -1,4 +1,5 @@
 """Media I/O. Never invoke a shell or pass user-supplied filter strings."""
+import hashlib
 import math
 import os
 from pathlib import Path
@@ -118,10 +119,24 @@ def output_file(file, allowed):
         tmp.unlink(missing_ok=True)
 
 
+@lru_cache(maxsize=256)
+def _package_digest(path, size, mtime_ns, ctime_ns, inode):
+    # A frame render may check the same asset hundreds of times.
+    with path.open("rb") as stream:
+        return hashlib.file_digest(stream, "sha256").hexdigest()
+
+
 def check_asset(asset):
-    stat = Path(asset["path"]).stat()
-    if stat.st_size != asset["size"] or stat.st_mtime_ns != asset["modified"]:
-        raise ValueError("源文件发生变化，请重新登记或重连 " + asset["path"])
+    path = Path(asset["path"])
+    stat = path.stat()
+    if stat.st_size == asset["size"]:
+        expected = asset.get("package_sha256")
+        if expected:
+            if _package_digest(path, stat.st_size, stat.st_mtime_ns, stat.st_ctime_ns, stat.st_ino) == expected:
+                return
+        elif stat.st_mtime_ns == asset["modified"]:
+            return
+    raise ValueError("源文件发生变化，请重新登记或重连 " + asset["path"])
 
 
 @color.retry_on_cpu

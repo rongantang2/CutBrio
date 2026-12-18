@@ -18,9 +18,25 @@ _first = Lock()
 _init = Lock()
 
 
+SHARED = ("avcodec-63.dll", "avformat-63.dll", "avutil-61.dll", "swresample-7.dll",
+          "swscale-10.dll", "avfilter-12.dll", "avdevice-63.dll")
+
+
+def check_install():
+    missing = [name for name in SHARED if not (LIB / name).is_file()]
+    if missing:
+        raise RuntimeError("安装尚未完成。请在 CutBrio 目录运行 Setup.cmd，再运行 运行自检.cmd。"
+                           " Setup incomplete. Run Setup.cmd, then CutBrio.exe doctor. Missing: "
+                           + ", ".join(missing))
+    for name in ("CutBrioFX.dll", CORE.name, RENDER.name):
+        if not (LIB / name).is_file():
+            raise RuntimeError(f"安装包不完整，请重新解压并运行 Setup.cmd。 Extract the full ZIP. Missing: {name}")
+
+
 @lru_cache(maxsize=1)
 def core():
     with _init:
+        check_install()
         # Restrict DLL lookups to the engine directory and Windows system libraries.
         dll = ct.CDLL(str(CORE), winmode=0x1100)
         dll.ac_version.restype = ct.c_char_p

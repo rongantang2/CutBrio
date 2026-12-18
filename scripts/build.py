@@ -87,7 +87,7 @@ def build(target, ff, include_factory=False):
     subprocess.run([settings,"--check"],check=True,env=env,cwd=target,timeout=30)
     env["CUTBRIO_COLOR"] = "cpu"
     subprocess.run([exe, "doctor"], check=True, env=env, cwd=target)
-    for suite in ("native", "editor", "catalog", "results", "color", "performance", "presets", "lettering"):
+    for suite in ("native", "editor", "catalog", "results", "color", "performance", "presets", "lettering", "onboarding"):
         subprocess.run([target/"runtime"/"python"/"python.exe", "-I", "-B", "-X", "utf8",
                         target/"tests"/f"test_{suite}.py"], check=True, env=env, cwd=target)
     if any(p.name.lower() in {"ffmpeg.exe", "ffprobe.exe"} for p in target.rglob("*.exe")):

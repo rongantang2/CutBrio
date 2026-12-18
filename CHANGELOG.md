@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.7.1
+
+- Resume parallel downloads, verify archives, recover damaged caches and create a complete offline ZIP for local use.
+- Check the engine before registering Codex. Provide installation guidance when libraries are missing.
+- Verify packaged media against SHA-256 after extraction, including 0.7.0 O10 packages with the original manifest.
+- Keep the first-edit example focused on the inset. Include a standalone Chinese prompt.
+
 ## 0.7.0
 
 - New CutBrio branding, cutbrio_* MCP tools and the .cutbrio project extension. [Migration guide](docs/Migration.md).

@@ -15,6 +15,7 @@ from .numbered import call, catalog, WRITES
 
 def doctor():
     """Report the embedded media library and verify both native entry points."""
+    native.check_install()
     from .fields import kernels
     kernels()
     core = native.core()

@@ -4,7 +4,7 @@
 
 Use your own Skills to tell Codex when to cut, how to style captions and where to add cutaways. Codex uses CutBrio to edit locally on Windows and gives you a multitrack timeline you can keep refining.
 
-[简体中文](README.zh-CN.md) · [Download for Windows x64](https://github.com/rongantang2/CutBrio/releases/latest) · [Setup & offline install](docs/Install.md) · [Build from source](docs/Build.md)
+[简体中文](README.zh-CN.md) · [Download for Windows x64](https://github.com/rongantang2/CutBrio/releases/download/v0.7.1/CutBrio-0.7.1-windows-x64-setup.zip) · [Setup & offline install](docs/Install.md) · [Build from source](docs/Build.md)
 
 [![Codex edits three space images to music in CutBrio](docs/media/cutbrio-demo.png)](https://github.com/rongantang2/CutBrio/releases/download/v0.7.0/CutBrio-0.7.0-demo.mp4)
 
@@ -18,8 +18,8 @@ CutBrio gives Codex and other MCP clients tools to inspect footage, edit a multi
 
 ### Try it on generated footage
 
-1. Download **CutBrio-0.7.0-windows-x64-setup.zip** from Releases. Extract the entire folder to a writable location.
-2. Run **Setup.cmd** once. Setup verifies two upstream archives from GitHub (~155 MB total). [Offline setup](docs/Install.md) is also available.
+1. Download **CutBrio-0.7.1-windows-x64-setup.zip** from Releases. Extract the entire folder to a writable location.
+2. Run **Setup.cmd** once. The ~24 MB ZIP needs ~155 MB of additional downloads. Run Setup again to resume. To prepare a complete ZIP on a connected PC for offline use, double-click **生成离线包.cmd**. [Installation details](docs/Install.md).
 3. Open PowerShell in the extracted directory. Choose a fresh output folder.
 
 ```powershell
@@ -31,13 +31,13 @@ CutBrio gives Codex and other MCP clients tools to inspect footage, edit a multi
 .\CutBrio.exe verify ".\Trial\edited.mp4"
 ```
 
-Open `Trial\cut.png` to inspect the cut. Compare `Demo.mp4` with `edited.mp4`. The [edit list](examples/edits.json) splits the inset, animates its scale and restores the second shot's color and orientation.
+Open `Trial\cut.png` to inspect the cut. Compare `Demo.mp4` with `edited.mp4`. The [edit list](examples/edits.json) turns the inset into an ellipse at frame 50 and animates its scale while preserving the background.
 
 ### Connect Codex
 
 Use MCP or the CLI directly, with or without your own Skills. No separate Skill installation is required. [Migrating existing projects](docs/Migration.md).
 
-Merge this section into your Codex `config.toml`. Use the actual absolute path, then restart the client.
+Double-click **接入Codex.cmd** to run the installation check and register the server via Codex CLI. Restart Codex, start a new chat and ask it to call `cutbrio_doctor`. Without Codex CLI, merge the following into `config.toml` instead, using the actual absolute path, then restart the client.
 
 ```toml
 [mcp_servers.cutbrio]
@@ -56,7 +56,7 @@ Try asking the agent to inspect `Trial\Demo.cutbrio`, add a title for the first 
 
 ### Scope and privacy
 
-CutBrio 0.7.0 targets Windows x64 and SDR BT.709 output. It runs as a CLI or a local stdio MCP server. Bring your own agent, transcripts and licensed media. Editing works offline after setup. The Windows build is unsigned.
+CutBrio 0.7.1 targets Windows x64 and SDR BT.709 output. It runs as a CLI or a local stdio MCP server. Bring your own agent, transcripts and licensed media. Editing works offline after setup. The Windows build is unsigned.
 
 The MCP server runs with your file permissions. Tools may return local paths, images and audio to the calling client. Check the client's data policy before working with sensitive footage. Use only trusted files and projects.
 

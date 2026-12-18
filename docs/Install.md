@@ -2,16 +2,24 @@
 
 [English instructions below](#english)
 
-请从 [Releases](https://github.com/rongantang2/CutBrio/releases/latest) 获取 `CutBrio-0.7.0-windows-x64-setup.zip` 和 `SHA256SUMS.txt`。在下载目录执行以下命令，核对输出与清单中同名文件一致。
+请从 [Releases](https://github.com/rongantang2/CutBrio/releases/latest) 获取 `CutBrio-0.7.1-windows-x64-setup.zip` 和 `SHA256SUMS.txt`。在下载目录执行以下命令，核对输出与清单中同名文件一致。
 
 ```powershell
-Get-FileHash .\CutBrio-0.7.0-windows-x64-setup.zip -Algorithm SHA256
+Get-FileHash .\CutBrio-0.7.1-windows-x64-setup.zip -Algorithm SHA256
 ```
 
 1. 完整解压到可写的本机短路径，例如 `D:\Tools`，不要在 ZIP 中直接运行。需要 Windows x64、.NET Framework 4.x、系统 tar.exe 和联网安装时的 curl.exe。安装包未签名。
 2. 关闭本目录正在运行的 CutBrio 和 MCP 服务。双击 `Setup.cmd`，等待 `CutBrio is ready`。它下载并核验下表的归档，只提取七个 DLL 到当前目录的 `runtime\engine`。无需管理员权限、独立 Python 或 FFmpeg 命令行工具。
 3. 双击 `运行自检.cmd` 或打开 PowerShell 执行 `.\CutBrio.exe demo ".\Trial"`。目录必须是新的。工程可用 `.\CutBrio.exe inspect ".\Trial\Demo.cutbrio" --section clips` 查看。
-4. [连接 Codex](../README.zh-CN.md)。升级请解压到新目录，在副本中打开旧工程，修改配置路径后重启客户端。
+4. 双击 **接入Codex.cmd**，重启 Codex，新开对话调用 `cutbrio_doctor`。确认返回 0.7.1。若已有不同的同名服务，输入 YES 才会替换该项。有自定义参数、权限或超时设置时，建议取消并[手动更新路径](../README.zh-CN.md)。升级请解压到新目录，在副本中打开旧工程。
+
+### 给离线电脑准备完整 ZIP
+
+在联网电脑的原始解压目录双击 **生成离线包.cmd**。两个归档共约 155 MB，和 Setup 共用缓存。完成后程序目录旁会出现以 `-offline.zip` 结尾的压缩包。它仅包含已核对的发行文件和从已验证归档提取的七个库，不加入本机工程、设置或新增音效。请保留原始程序目录名，重做前移走旧的离线包。将 ZIP 带到自己的离线电脑，完整解压，直接运行自检和接入步骤。该包供本机和自有设备使用，分享项目请使用 O10。[第三方说明](../THIRD_PARTY.md)
+
+### 网络慢或中断
+
+安装包约 24 MB，首次安装总下载量约 179 MB。两个归档并行分块下载，分别显示进度。再次运行会复用已完成的块，校验通过后才解压。若网络不支持分段，将尝试单连接下载。离线安装时，也可以手动提供下面两份归档。
 
 ## 手动下载与离线安装 / Offline archives
 
@@ -26,7 +34,7 @@ Get-FileHash .\CutBrio-0.7.0-windows-x64-setup.zip -Algorithm SHA256
 .\Setup.cmd --offline --cache "D:\CutBrioCache"
 ```
 
-- 校验失败时检查下载是否完整，移走损坏的文件再试。不要禁用校验。自动下载缓存在 `build\native050`。
+- 联网安装发现缓存损坏时会将其改名为 `原文件名.invalid-随机编号` 并重新下载。离线模式下需要手动更换损坏的归档。不要禁用校验。自动下载缓存在 `build\native050`。
 - DLL 占用时先关闭旧服务。出现文字缺失时请检查系统中文字体。EXE 无参数时显示命令帮助。
 - 不要将自用音效、工程、带路径的日志和安装后的运行目录提交到仓库。卸载前自行备份工程和素材。
 
@@ -36,4 +44,6 @@ Download the setup ZIP and SHA256SUMS.txt from Releases. Use the PowerShell comm
 
 Close CutBrio and its MCP sessions. Run **Setup.cmd** and wait for **CutBrio is ready**. Setup fetches the two archives above, checks the SHA-256 digests and extracts seven libraries into `runtime\engine`. For offline setup, save both archives under the exact names shown above in one folder and run the `--offline --cache` command. Replace the example path with your folder. No system Python installation is needed.
 
-Run `.\CutBrio.exe doctor` and the [example](../README.md). If an archive fails verification, move the damaged download out of the cache and retry. Keep the entire folder together. Install updates into a fresh folder and back up projects before opening them in a newer version.
+For a ready-to-use offline ZIP on your own machines, run **生成离线包.cmd** in a fresh, unmodified setup directory on a connected computer. Copy the resulting sibling ZIP to the other PC, extract it and run **运行自检.cmd**. No further downloads are needed for editing.
+
+Run **接入Codex.cmd** with Codex CLI available. Restart Codex and ask it to call `cutbrio_doctor`. See the [example and manual configuration](../README.md). If an archive fails verification, move the damaged download out of the cache and retry. Keep the entire folder together. Install updates into a fresh folder and back up projects before opening them in a newer version.

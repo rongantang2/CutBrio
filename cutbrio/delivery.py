@@ -107,7 +107,8 @@ def pack(project,rev,s,output,all_assets=False):
             dst = files/(str(i)+"-"+src.name)
             shutil.copy2(src,dst)
             a["path"] = str(dst.relative_to(root))
-            manifest[k] = dict(path=a["path"],sha256=checksum(dst))
+            a["package_sha256"] = checksum(dst)
+            manifest[k] = dict(path=a["path"],sha256=a["package_sha256"])
             a.pop("proxy",None)
         (root/"manifest.json").write_text(json.dumps(manifest,indent=2,ensure_ascii=False),encoding="utf8")
         s["portable"] = True

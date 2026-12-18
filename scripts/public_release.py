@@ -74,6 +74,10 @@ def main(out, sounds=None):
             if sounds is not None:
                 for name, data in factory_pack(sounds):
                     z.writestr(win+"/resources/sounds/factory/"+name, data)
+        with zipfile.ZipFile(setup, "a", compression=zipfile.ZIP_DEFLATED) as z:
+            inventory = {name[len(win)+1:]: hashlib.sha256(z.read(name)).hexdigest()
+                         for name in z.namelist()}
+            z.writestr(win+"/sources/setup-files.json", json.dumps(inventory, ensure_ascii=False))
         if len(omitted)!=7:
             raise RuntimeError(f"Check shared library inventory: {omitted}")
         with zipfile.ZipFile(setup) as z:

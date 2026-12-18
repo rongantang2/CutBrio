@@ -80,8 +80,21 @@ def load_snapshot(db, data):
         root = Path(db.execute("PRAGMA database_list").fetchone()[2]).parent
         for params in lut_paths(state):
             params["path"] = str(root/params["path"])
-    for asset in state["assets"].values():
-        if not Path(asset["path"]).is_absolute():
+    manifest = None
+    for key, asset in state["assets"].items():
+        relative = Path(asset["path"])
+        if not relative.is_absolute():
+            # 0.7.0 stored digests only in the adjacent O10 manifest.
+            if state.get("portable") and "package_sha256" not in asset and relative.parent == Path("media"):
+                if manifest is None:
+                    try:
+                        manifest = json.loads((root/"manifest.json").read_text("utf-8-sig"))
+                    except (ValueError, OSError):
+                        manifest = {}
+                entry = manifest.get(key) if isinstance(manifest, dict) else None
+                if (isinstance(entry, dict) and isinstance(entry.get("path"), str)
+                        and Path(entry["path"]) == relative and isinstance(entry.get("sha256"), str)):
+                    asset["package_sha256"] = entry["sha256"]
             root = Path(db.execute("PRAGMA database_list").fetchone()[2]).parent
             asset["path"] = str((root/asset["path"]).resolve())
     return state

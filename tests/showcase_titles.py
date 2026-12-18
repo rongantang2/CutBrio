@@ -61,7 +61,7 @@ def showcase(out):
             bg=Image.new("RGB",(960,540),"#121D2D")
             d=ImageDraw.Draw(bg)
             for j in range(540):d.line((0,j,960,j),(18+j//46,29+j//27,45+j//24))
-            d.text((42,39),"CutBrio     /     0.7.0",font=font,fill="#F5F8FE")
+            d.text((42,39),"CutBrio     /     0.7.1",font=font,fill="#F5F8FE")
             d.text((918,39),"%02d   /   %02d"%(i+1,len(samples)),font=font,fill="#85E7CD",anchor="ra")
             d.text((42,461),key+"    "+row["name"]+"    /    "+row["category"],font=font,fill="#BED2E5")
             d.text((918,461),code,font=font,fill="#85E7CD",anchor="ra")
@@ -93,7 +93,7 @@ section{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270p
 article{border-radius:13px;overflow:hidden;background:#172438;border:1px solid #23354c}
 img{width:100%;display:block}footer{padding:14px;justify-content:space-between;gap:9px}b{font-weight:500}
 span,i{color:#9eafc6;font-style:normal;font-size:13px}span{display:block;margin-top:6px}footer button{font-size:13px;padding:7px 10px}
-</style><main><header><div><small>CUTBRIO   /   0.7.0</small><h1>花字与音效</h1></div><a href="demo.mp4">▶ 播放动态样片</a></header>
+</style><main><header><div><small>CUTBRIO   /   0.7.1</small><h1>花字与音效</h1></div><a href="demo.mp4">▶ 播放动态样片</a></header>
 <nav><button id="v">花字</button><button id="a">音效</button><select aria-label="分类" id="cat"></select><input type="search" id="q" placeholder="搜索名称、分类或编号"><button id="stop">停止试听</button><i id="total"></i></nav>
 <section id="list"></section></main><script>
 const titles=TITLE_DATA,sounds=AUDIO_DATA,$=k=>document.getElementById(k),player=new Audio();
