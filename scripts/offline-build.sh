@@ -82,7 +82,8 @@ cp -r fast_float/include placebo/3rdparty/fast_float/
 ln -s "$(command -v "$triplet-dlltool")" "$root/work/dlltool"
 export PATH="$root/work:$PATH"
 sed -i "/^if host_machine.system() == 'windows' and mingw32/,/^endif/d" placebo/src/meson.build
-(cd placebo && meson_build -Dprefer_static=true -Dglslang=enabled -Dvulkan=enabled -Ddovi=enabled -Ddemos=false -Dvulkan-registry="$root/work/vulkan/registry/vk.xml" -Dc_args="-I$prefix/include" -Dcpp_args="-I$prefix/include" -Dcpp_link_args="-L$prefix/lib" -Dc_link_args="-L$prefix/lib")
+sed -i "s/cxx.find_library('glslang',/cxx.find_library('glslang', dirs: vulkan_lib_dirs,/;s/cxx.find_library('glslang-default-resource-limits',/cxx.find_library('glslang-default-resource-limits', dirs: get_option('vulkan-sdk') \/ 'lib',/" placebo/src/glsl/meson.build
+(cd placebo && meson_build -Dvulkan-sdk="$prefix" -Dprefer_static=true -Dglslang=enabled -Dvulkan=enabled -Ddovi=enabled -Ddemos=false -Dvulkan-registry="$root/work/vulkan/registry/vk.xml" -Dc_args="-I$prefix/include" -Dcpp_args="-I$prefix/include" -Dcpp_link_args="-L$prefix/lib" -Dc_link_args="-L$prefix/lib")
 sed -i '/^Libs:/cLibs: -L'"$prefix"'/lib -lplacebo -lglslang-default-resource-limits -lSPIRV -lglslang -lshlwapi -lstdc++ -lwinpthread' "$prefix/lib/pkgconfig/libplacebo.pc"
 sed -i '/^Libs.private:/d' "$prefix/lib/pkgconfig/libplacebo.pc"
 (cd opus && ./configure "${common[@]}" --disable-doc --disable-extra-programs && make -s && make -s install)
@@ -90,7 +91,7 @@ sed -i '/^Libs.private:/d' "$prefix/lib/pkgconfig/libplacebo.pc"
 cm_cross x265/source x265/out -DENABLE_SHARED=OFF -DENABLE_CLI=OFF -DENABLE_ASSEMBLY=ON -DENABLE_LIBNUMA=OFF -DENABLE_HDR10_PLUS=OFF
 sed -i '/^Libs.private:/cLibs.private: -lstdc++ -lwinpthread' "$prefix/lib/pkgconfig/x265.pc"
 echo "::endgroup::"
-echo "::group::Base dependencies" 
+echo "::group::Base dependencies"
 (cd lame && ./configure "${common[@]}" --disable-frontend --disable-decoder --disable-mp3x --disable-mp3rtp --disable-nasm && make -s && make -s install)
 (cd rubberband
   "$CXX" -O3 -I. -std=c++17 -DNDEBUG -c single/RubberBandSingle.cpp -o single.o
