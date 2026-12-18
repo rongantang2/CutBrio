@@ -1,0 +1,5 @@
+[
+  {"op":"fx","id":"first","instance":"wave","preset":100,"start":8,"length":24,"strength":0.95,"center":[0.5,0.52]},
+  {"op":"fx","id":"second","preset":109,"seed":81,"params":{"count":96}},
+  {"op":"fx","id":"second","preset":60,"strength":0.55}
+]

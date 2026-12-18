@@ -1,0 +1,6 @@
+[
+  {"op":"canvas","background":"172438"},
+  {"op":"headline","id":"tip","template":"HZ041","text":"健康提示","start":0,"length":60,"style":{"y":0.42},"cues":[{"sound":"S005","at":"accent","gain":-10}]},
+  {"op":"headline","id":"end","template":"HZ296","text":"一起关注","start":60,"length":60},
+  {"op":"sfx","sound":"S025","start":64,"gain":-12}
+]

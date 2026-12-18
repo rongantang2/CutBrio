@@ -1,0 +1,6 @@
+* text=auto
+cutbrio/tables/*.cube text eol=lf -diff linguist-generated=true
+*.py text eol=lf
+*.md text eol=lf
+*.cmd text eol=crlf
+*.cs text eol=crlf

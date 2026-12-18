@@ -1,0 +1,7 @@
+[
+  {"op": "split", "id": "overlay", "at": 50, "right": "inset2"},
+  {"op": "set", "id": "inset2", "values": {"mask": "ellipse", "border": 0}},
+  {"op": "animate", "id": "inset2", "field": "scale", "points": [[0, 0.32], [36, 0.53]], "easing": "smooth"},
+  {"op": "set", "id": "second", "values": {"saturation": 1, "mirror": false}},
+  {"op": "marker", "id": "cut1", "at": 50, "label": "第二段起点"}
+]

@@ -1,0 +1,16 @@
+[
+  {"op":"Q13","id":"V3","kind":"video"},
+  {"op":"L01","kind":"shape","track":"V3","id":"badge","start":10,"length":80},
+  {"op":"H02","id":"label","layer":"badge","shape":"rect","center":[115,57],"size":[180,54],"radius":12},
+  {"op":"H07","id":"label","fill":["162753","2655A8"]},
+  {"op":"K04","id":"badge","field":"x","at":0,"value":-216},
+  {"op":"K04","id":"badge","field":"x","at":12,"value":0},
+  {"op":"K09","id":"badge","field":"x","at":0,"mode":[[0.25,0.1],[0.25,1]]},
+  {"op":"Q13","id":"V4","kind":"video"},
+  {"op":"T11","id":"labelText","start":10,"length":80,"track":"V4","text":"CutBrio 0.2","style":{"color":"FFFFFF","align":5,"x":115,"y":57,"size":24,"bold":true,"outline":0}},
+  {"op":"L13","id":"labelText","parent":"badge"},
+  {"op":"F12","id":"second","params":{"amount":0.45}},
+  {"op":"U07","id":"dialog","name":"对白"},
+  {"op":"U08","id":"A1","bus":"dialog"},
+  {"op":"N01","id":"dialog","params":{"mode":"peak","f":440,"g":-3}}
+]
