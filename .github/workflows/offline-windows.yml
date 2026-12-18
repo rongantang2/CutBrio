@@ -23,7 +23,11 @@ jobs:
           sudo sed -i 's/^Types: deb$/Types: deb deb-src/' /etc/apt/sources.list.d/ubuntu.sources
           sudo apt-get update -qq
           sudo apt-get install -y --no-install-recommends gcc-mingw-w64-x86-64-posix g++-mingw-w64-x86-64-posix autoconf automake libtool nasm pkg-config meson ninja-build gettext ccache
-          echo "/usr/lib/ccache" >> $GITHUB_PATH
+          mkdir -p "$HOME/ccwrap" "$HOME/.cache/ccache"
+          for c in gcc-posix g++-posix gcc g++; do
+            ln -s /usr/bin/ccache "$HOME/ccwrap/x86_64-w64-mingw32-$c"
+          done
+          echo "$HOME/ccwrap" >> "$GITHUB_PATH"
           ccache --set-config=max_size=1G
       - name: Build libraries from source
         run: bash scripts/offline-build.sh

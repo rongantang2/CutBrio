@@ -5,7 +5,7 @@ root=$PWD
 src="$root/product/sources"
 prefix="$root/work/install"
 dest="$root/product/runtime/engine"
-mkdir -p "$src" "$dest" "$prefix" work
+mkdir -p "$src" "$dest" "$prefix/lib/pkgconfig" "$prefix/include" work
 cp scripts/offline-build.sh "$src/"
 cp .github/workflows/offline-windows.yml "$src/"
 dpkg-query -W gcc-mingw-w64-x86-64-posix g++-mingw-w64-x86-64-posix mingw-w64-x86-64-dev nasm autoconf meson > "$src/compiler-versions.txt"
@@ -16,7 +16,12 @@ if ! test -f SHA256SUMS; then
   for package in x264 zimg rubberband fribidi harfbuzz freetype libass zlib; do
     apt-get source --download-only --only-source "$package"
     main=$(find . -maxdepth 1 -name "${package}_*.orig.tar.*" ! -name "*.asc" | head -1)
-    mv "$main" "$package.tar"
+    if [[ $package =~ ^(freetype|harfbuzz|zlib)$ ]]; then
+      dpkg-source --no-check -x "${package}"_*.dsc "$root/work/$package-patched"
+      tar --exclude='.pc' -czf "$package.tar" -C "$root/work" "$package-patched"
+    else
+      mv "$main" "$package.tar"
+    fi
   done
   curl -fsSL --retry 4 https://ffmpeg.org/releases/ffmpeg-9.1.tar.xz -o ffmpeg.tar
   mkdir -p "$root/work/archive-metadata"
