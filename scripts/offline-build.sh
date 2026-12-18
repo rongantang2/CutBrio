@@ -8,7 +8,7 @@ dest="$root/product/runtime/engine"
 mkdir -p "$src" "$dest" "$prefix/lib/pkgconfig" "$prefix/include" work
 cp scripts/offline-build.sh "$src/"
 cp .github/workflows/offline-windows.yml "$src/"
-dpkg-query -W gcc-mingw-w64-x86-64-posix g++-mingw-w64-x86-64-posix mingw-w64-x86-64-dev nasm autoconf meson > "$src/compiler-versions.txt"
+dpkg-query -W gcc-mingw-w64-x86-64-posix g++-mingw-w64-x86-64-posix mingw-w64-x86-64-dev nasm autoconf meson glslc cmake > "$src/compiler-versions.txt"
 cp -L /usr/share/doc/mingw-w64-x86-64-dev/copyright "$src/mingw-copyright"
 cp -L /usr/share/doc/gcc-mingw-w64-x86-64-posix/copyright "$src/gcc-copyright"
 cd "$src"
@@ -80,8 +80,6 @@ cp -r spirv/include/* vulkan/include/* "$prefix/include/"
 printf 'Name: vulkan\nDescription: headers\nVersion: 1.4.321\nCflags: -I%s/include\n' "$prefix" > "$PKG_CONFIG_LIBDIR/vulkan.pc"
 cm_cross glslang glslang/out -DENABLE_GLSLANG_BINARIES=OFF -DENABLE_OPT=OFF -DENABLE_HLSL=OFF -DBUILD_TESTING=OFF -DGLSLANG_TESTS=OFF -DENABLE_PCH=OFF
 cp -r fast_float/include placebo/3rdparty/fast_float/
-ln -s "$(command -v "$triplet-dlltool")" "$root/work/dlltool"
-export PATH="$root/work:$PATH"
 sed -i "/^if host_machine.system() == 'windows' and mingw32/,/^endif/d" placebo/src/meson.build
 sed -i "s/cxx.find_library('glslang',/cxx.find_library('glslang', dirs: vulkan_lib_dirs,/;s/cxx.find_library('glslang-default-resource-limits',/cxx.find_library('glslang-default-resource-limits', dirs: get_option('vulkan-sdk') \/ 'lib',/" placebo/src/glsl/meson.build
 (cd placebo && meson_build -Dvulkan-sdk="$prefix" -Dprefer_static=true -Dglslang=enabled -Dvulkan=enabled -Ddovi=enabled -Ddemos=false -Dvulkan-registry="$root/work/vulkan/registry/vk.xml" -Dc_args="-I$prefix/include" -Dcpp_args="-I$prefix/include" -Dcpp_link_args="-L$prefix/lib" -Dc_link_args="-L$prefix/lib")
