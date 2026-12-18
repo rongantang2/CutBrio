@@ -1,0 +1,34 @@
+name: Build offline Windows libraries
+on:
+  push:
+    branches: [build/offline-071]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 55
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install cross compiler
+        run: |
+          sudo sed -i 's/^Types: deb$/Types: deb deb-src/' /etc/apt/sources.list.d/ubuntu.sources
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends gcc-mingw-w64-x86-64-posix g++-mingw-w64-x86-64-posix autoconf automake libtool nasm pkg-config meson ninja-build gettext
+      - name: Build libraries from source
+        run: bash scripts/offline-build.sh
+      - name: Diagnostics
+        if: failure()
+        run: |
+          for f in work/*/config.log work/*/ffbuild/config.log work/*/out/meson-logs/meson-log.txt; do
+            if test -f "$f"; then echo "$f"; tail -40 "$f"; fi
+          done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: windows-libraries
+          path: product/
+          retention-days: 5
+

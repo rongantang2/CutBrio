@@ -1,0 +1,94 @@
+#!/usr/bin/env bash
+# Rebuild in an empty directory on Ubuntu 24.04. See offline-windows.yml.
+set -euo pipefail
+root=$PWD
+src="$root/product/sources"
+prefix="$root/work/install"
+dest="$root/product/runtime/engine"
+mkdir -p "$src" "$dest" "$prefix" work
+cp scripts/offline-build.sh "$src/"
+cp .github/workflows/offline-windows.yml "$src/"
+dpkg-query -W gcc-mingw-w64-x86-64-posix g++-mingw-w64-x86-64-posix mingw-w64-x86-64-dev nasm autoconf meson > "$src/compiler-versions.txt"
+cp -L /usr/share/doc/mingw-w64-x86-64-dev/copyright "$src/mingw-copyright"
+cp -L /usr/share/doc/gcc-mingw-w64-x86-64-posix/copyright "$src/gcc-copyright"
+cd "$src"
+if ! test -f SHA256SUMS; then
+  for package in x264 zimg rubberband fribidi harfbuzz freetype libass zlib; do
+    apt-get source --download-only --only-source "$package"
+    main=$(find . -maxdepth 1 -name "${package}_*.orig.tar.*" ! -name "*.asc" | head -1)
+    mv "$main" "$package.tar"
+  done
+  curl -fsSL --retry 4 https://ffmpeg.org/releases/ffmpeg-9.1.tar.xz -o ffmpeg.tar
+  find . -maxdepth 1 -type f -name '*_*' ! -name '*.tar' -delete
+  sha256sum *.tar > SHA256SUMS
+fi
+echo '1a4d394ae63d190a526cd052eb4415c156b5c5e2df37efab41a7de0b8fde2433  ffmpeg.tar' | sha256sum -c
+sha256sum -c SHA256SUMS
+for file in *.tar; do
+  dir="$root/work/${file%.tar}"
+  mkdir -p "$dir"
+  tar -xf "$file" -C "$dir" --strip-components=1
+done
+cd "$root/work"
+triplet=x86_64-w64-mingw32
+export CC=$triplet-gcc-posix CXX=$triplet-g++-posix AR=$triplet-ar RANLIB=$triplet-ranlib
+export PKG_CONFIG_LIBDIR="$prefix/lib/pkgconfig" PKG_CONFIG_PATH=
+export CPPFLAGS="-I$prefix/include" LDFLAGS="-L$prefix/lib -static-libgcc -static-libstdc++"
+export CFLAGS="-O2 -DNDEBUG" CXXFLAGS="-O2 -DNDEBUG"
+jobs=$(nproc)
+export MAKEFLAGS="-j$jobs"
+common=(--prefix="$prefix" --host="$triplet" --enable-static --disable-shared)
+cat > cross.ini <<EOF
+[binaries]
+c = '$CC'
+cpp = '$CXX'
+ar = '$AR'
+strip = '$triplet-strip'
+windres = '$triplet-windres'
+pkg-config = 'pkg-config'
+[host_machine]
+system = 'windows'
+cpu_family = 'x86_64'
+cpu = 'x86_64'
+endian = 'little'
+EOF
+meson_build() {
+  meson setup out --prefix="$prefix" --libdir=lib --cross-file=../cross.ini --buildtype=release -Ddefault_library=static -Dauto_features=disabled "$@"
+  ninja -C out -j "$jobs" install
+}
+echo "::group::Building dependencies"
+(cd zlib && CHOST="$triplet" ./configure --static --prefix="$prefix" && make -s install)
+(cd fribidi && meson_build -Ddocs=false -Dtests=false -Dbin=false)
+(cd harfbuzz && meson_build)
+(cd freetype && ./configure "${common[@]}" --without-bzip2 --without-png --without-harfbuzz --without-brotli && make -s && make -s install)
+(cd libass && { test -f configure || autoreconf -fi; } && ./configure "${common[@]}" --disable-fontconfig --enable-directwrite && make -s && make -s install)
+(cd rubberband
+  "$CXX" -O3 -I. -std=c++17 -DNDEBUG -c single/RubberBandSingle.cpp -o single.o
+  "$AR" rcs "$prefix/lib/librubberband.a" single.o
+  cp -r rubberband "$prefix/include/"
+  printf 'Name: rubberband\nDescription: Rubber Band\nVersion: 3.3.0\nLibs: -L%s/lib -lrubberband\nCflags: -I%s/include\n' "$prefix" "$prefix" > "$PKG_CONFIG_LIBDIR/rubberband.pc"
+)
+(cd zimg && { test -f configure || autoreconf -fi; } && ./configure "${common[@]}" && make -s && make -s install)
+(cd x264 && ./configure --host="$triplet" --cross-prefix="$triplet-" --enable-static --disable-cli --disable-opencl --prefix="$prefix" && make -s && make -s install)
+echo "::endgroup::"
+cd ffmpeg
+./configure --enable-cross-compile --arch=x86_64 --target-os=mingw32 --cross-prefix="$triplet-" \
+  --cc="$CC" --cxx="$CXX" --pkg-config=pkg-config --pkg-config-flags=--static \
+  --extra-cflags="-I$prefix/include" --extra-ldflags="-L$prefix/lib -static -static-libgcc -static-libstdc++" \
+  --extra-libs="-lstdc++ -lwinpthread" --disable-autodetect --disable-network --disable-doc --disable-programs \
+  --disable-static --enable-shared --disable-debug --enable-gpl --enable-version3 --enable-zlib \
+  --enable-libass --enable-librubberband --enable-libx264 --enable-libzimg --disable-pthreads --enable-w32threads
+make -s
+cp lib*/*.dll "$dest/"
+cp ffbuild/config.sh config.h config_components.h COPYING* LICENSE.md "$src/"
+for file in "$dest"/*.dll; do
+  echo "$(basename "$file")"
+  "$triplet-objdump" -p "$file" | grep 'DLL Name'
+done | tee "$src/imports.txt"
+for p in x264 zimg rubberband fribidi harfbuzz freetype libass zlib; do
+  mkdir -p "$src/licenses/$p"
+  find "../$p" -maxdepth 1 -type f \( -iname 'COPYING*' -o -iname 'LICENSE*' -o -iname 'NOTICE*' \) -exec cp {} "$src/licenses/$p" \;
+done
+cp ../freetype/docs/{FTL.TXT,GPLv2.TXT} "$src/licenses/freetype/"
+cp ../zlib/zlib.h "$src/licenses/zlib/"
+
