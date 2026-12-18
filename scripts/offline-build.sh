@@ -105,8 +105,9 @@ echo "::group::Base dependencies"
 (cd x264 && ./configure --host="$triplet" --cross-prefix="$triplet-" --enable-static --disable-cli --disable-opencl --prefix="$prefix" && make -s && make -s install)
 (cd zlib && CHOST="$triplet" ./configure --static --prefix="$prefix" && make -s install)
 (cd fribidi && meson_build -Ddocs=false -Dtests=false -Dbin=false)
-(cd harfbuzz && meson_build -Dtests=disabled -Dutilities=disabled)
 (cd freetype && ./configure "${common[@]}" --without-bzip2 --without-png --without-harfbuzz --without-brotli && make -s && make -s install)
+(cd harfbuzz && meson_build -Dfreetype=enabled -Dtests=disabled -Dutilities=disabled)
+test -s "$prefix/include/harfbuzz/hb-ft.h"
 (cd libass && { test -f configure || autoreconf -fi; } && ./configure "${common[@]}" --disable-fontconfig --enable-directwrite && make -s && make -s install)
 echo "::endgroup::"
 cd ffmpeg
@@ -116,6 +117,7 @@ cd ffmpeg
   --extra-libs="-lstdc++ -lwinpthread" --disable-autodetect --enable-libfribidi --enable-libharfbuzz --enable-libfreetype --enable-libvpx --enable-libdav1d --enable-lcms2 --enable-network --enable-schannel --enable-libx265 --enable-libopus --enable-libwebp --enable-vulkan --enable-libplacebo --enable-ffnvcodec --enable-nvenc --enable-nvdec --enable-cuvid --enable-d3d11va --enable-dxva2 --enable-mediafoundation --disable-doc --disable-programs \
   --disable-static --enable-shared --disable-debug --enable-gpl --enable-version3 --enable-zlib \
   --enable-libmp3lame --enable-libass --enable-librubberband --enable-libx264 --enable-libzimg --disable-pthreads --enable-w32threads
+make -s libavfilter/vf_drawtext.o
 make -s
 cp lib*/*-[0-9]*.dll "$dest/"
 cp ffbuild/config.sh config.h config_components.h COPYING* LICENSE.md "$src/"
