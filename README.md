@@ -4,11 +4,11 @@
 
 Use your own Skills to tell Codex when to cut, how to style captions and where to add cutaways. Codex uses CutBrio to edit locally on Windows and gives you a multitrack timeline you can keep refining.
 
-**[Recommended · Windows x64 offline ZIP · 42.2 MB](https://github.com/rongantang2/CutBrio/releases/download/v0.7.1/CutBrio-0.7.1-windows-x64-offline.zip)** · [Matching source](https://github.com/rongantang2/CutBrio/releases/download/v0.7.1/CutBrio-0.7.1-offline-source.zip) · [SHA-256](https://github.com/rongantang2/CutBrio/releases/download/v0.7.1/SHA256SUMS-offline.txt)
+**[Recommended download · CutBrio v0.8.0 · Windows x64 · 128.9 MB](https://github.com/rongantang2/CutBrio/releases/download/v0.8.0/CutBrio-0.8.0-Windows-x64-Full-Setup.zip)** · [Installation guide](https://github.com/rongantang2/CutBrio/releases/tag/v0.8.0) · [SHA-256](https://github.com/rongantang2/CutBrio/releases/download/v0.8.0/SHA256SUMS.txt) · [简体中文](README.zh-CN.md)
 
-Includes FFmpeg 9.1 for local editing. HDR conversion uses the CPU. For libplacebo GPU color processing or additional codecs, choose the [online installer](https://github.com/rongantang2/CutBrio/releases/download/v0.7.1/CutBrio-0.7.1-windows-x64-setup.zip). Codex login and model services may require a connection.
+Extract the entire ZIP and run **CutBrio-0.8.0-Setup-x64.exe**. The bundled tools support offline editing. For more codecs and filters, select **启用完整扩展** to download about 155 MB directly from upstream, or import saved archives. The installer is unsigned.
 
-[简体中文](README.zh-CN.md) · [Setup & offline install](docs/Install.md) · [Build from source](docs/Build.md)
+The v0.8.0 editor is free to use and closed source. See the package for terms and third-party notices. **[v0.7.1 is the final open-source release](https://github.com/rongantang2/CutBrio/releases/tag/v0.7.1)**. This repository preserves the previously published code and documentation. GitHub's automatic v0.8.0 source archives contain release notes and checksums only.
 
 [![Codex edits three space images to music in CutBrio](docs/media/cutbrio-demo.png)](https://github.com/rongantang2/CutBrio/releases/download/v0.7.0/CutBrio-0.7.0-demo.mp4)
 
@@ -22,9 +22,9 @@ CutBrio gives Codex and other MCP clients tools to inspect footage, edit a multi
 
 ### Try it on generated footage
 
-1. Download the [offline ZIP](https://github.com/rongantang2/CutBrio/releases/download/v0.7.1/CutBrio-0.7.1-windows-x64-offline.zip), verify it and extract the entire folder to a writable location.
+1. Download the recommended ZIP above, verify the checksum, extract it and run the installer. Open the installation folder.
 2. Run **运行自检.cmd** to generate a local video and preview image. No separate Python or FFmpeg installation is needed.
-3. Open PowerShell in the extracted directory. Choose a fresh output folder.
+3. Open PowerShell in the installation directory. Choose a fresh output folder.
 
 ```powershell
 .\CutBrio.exe doctor
@@ -60,10 +60,10 @@ Try asking the agent to inspect `Trial\Demo.cutbrio`, add a title for the first 
 
 ### Scope and privacy
 
-CutBrio 0.7.1 targets Windows x64 and SDR BT.709 output. It runs as a CLI or a local stdio MCP server. Bring your own agent, transcripts and licensed media. Editing works offline after setup. The Windows build is unsigned.
+CutBrio 0.8.0 targets Windows x64 and SDR BT.709 output. It runs as a CLI or a local stdio MCP server. Bring your own agent, transcripts and licensed media. Editing works offline after setup. The Windows build is unsigned.
 
 The MCP server runs with your file permissions. Tools may return local paths, images and audio to the calling client. Check the client's data policy before working with sensitive footage. Use only trusted files and projects.
 
 [中文手册](GUIDE.zh-CN.md) · [Changelog](CHANGELOG.md) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md)
 
-Original CutBrio code is available under [GPL-3.0-only](LICENSE). Commercial use is permitted under its terms. See [third-party notices](THIRD_PARTY.md).
+The [v0.7.1 editor source](https://github.com/rongantang2/CutBrio/tree/v0.7.1) is available under [GPL-3.0-only](LICENSE). Commercial use is permitted under its terms. See the [open-source build guide](docs/Build.md) and [v0.7.1 third-party notices](THIRD_PARTY.md).
