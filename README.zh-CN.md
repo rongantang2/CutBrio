@@ -4,11 +4,13 @@
 
 从哪里切镜头、字幕怎么排，到什么时候插入配图，你都可以在自己的 Skill 里设定。Codex 根据这些规则调用 CutBrio，在 Windows 本地完成剪辑，保留可继续修改的多轨工程。
 
-**[推荐下载 CutBrio v0.8.0 · Windows x64 · 128.9 MB](https://github.com/rongantang2/CutBrio/releases/download/v0.8.0/CutBrio-0.8.0-Windows-x64-Full-Setup.zip)** · [安装说明](https://github.com/rongantang2/CutBrio/releases/tag/v0.8.0) · [SHA-256](https://github.com/rongantang2/CutBrio/releases/download/v0.8.0/SHA256SUMS.txt) · [English](README.md)
+**[推荐下载 CutBrio v0.8.1 · Windows x64 · 36.35 MB](https://github.com/rongantang2/CutBrio/releases/download/v0.8.1/CutBrio-0.8.1-Windows-x64.zip)** · [安装说明](https://github.com/rongantang2/CutBrio/releases/tag/v0.8.1) · [SHA-256](https://github.com/rongantang2/CutBrio/releases/download/v0.8.1/SHA256SUMS.txt) · [English](README.md)
 
-完整解压后，运行 **CutBrio-0.8.0-Setup-x64.exe**。随附工具支持离线剪辑。需要更多编解码器和滤镜时，可勾选“启用完整扩展”，首次从上游下载约 155 MB，也可以导入已保存的原包。安装程序未签名。
+完整解压后，运行 **CutBrio-0.8.1-Setup-x64.exe**。随附工具支持离线剪辑。需要更多编解码器和滤镜时，可勾选“启用完整扩展”，首次从上游下载约 155 MB，也可以导入已保存的原包。安装程序和可选续传工具均未签名。 [常用包下载续传工具](https://github.com/rongantang2/CutBrio/releases/download/v0.8.1/CutBrio-0.8.1-Resume-x64.exe) · [随附 FFmpeg 对应源码与构建脚本](https://github.com/rongantang2/CutBrio/releases/download/v0.8.1/FFmpeg-9.1-Source.zip)
 
-v0.8.0 编辑器免费使用、闭源，许可与第三方声明见安装包。**[v0.7.1 是最后一个开源版本](https://github.com/rongantang2/CutBrio/releases/tag/v0.7.1)**。本仓库保留此前公开的代码和文档。GitHub 为 v0.8.0 自动生成的 Source code 归档仅含说明和校验文件。
+安装窗口可分别查看两份扩展文件的下载进度，中断后可续传。导出 SRT 时默认优先使用已标记字幕。用 `--srt-track T2` 指定轨道，或用 `--srt-track all` 保留全部文字。
+
+v0.8.1 编辑器免费使用、闭源，许可与第三方声明见安装包。**[v0.7.1 是最后一个开源版本](https://github.com/rongantang2/CutBrio/releases/tag/v0.7.1)**。本仓库保留此前公开的代码和文档。GitHub 为 v0.8.1 自动生成的 Source code 归档仅含说明和校验文件。
 
 [![一句话让 AI 剪片，三张图加一段音乐](docs/media/cutbrio-demo.png)](https://github.com/rongantang2/CutBrio/releases/download/v0.7.0/CutBrio-0.7.0-demo.mp4)
 
