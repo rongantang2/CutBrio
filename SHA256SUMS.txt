@@ -1,0 +1,4 @@
+596ae173e8785cf42c368eb942e8f3c5f2376e35676031b80149add1e4aefa24  CutBrio-0.8.2-Resume-x64.exe
+e31fbb3e39ee944c632ef959f9c3ba34253151a5d57e95ab5970f1a802eaeddd  CutBrio-0.8.2-Windows-x64-WithMediaSource.zip
+a104578e9d5d152f6084661d255b91f4a9fec3dc1bc7263be573101d5ec3ce26  CutBrio-0.8.2-Windows-x64.zip
+da9bcc46931febd95d90a97616a3a29daa1be1365fa8696b24651493a50b75bd  FFmpeg-9.1-Source.zip
