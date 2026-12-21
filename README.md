@@ -4,13 +4,15 @@
 
 Use your own Skills to tell Codex when to cut, how to style captions and where to add cutaways. Codex uses CutBrio to edit locally on Windows or Linux and gives you a multitrack timeline you can keep refining.
 
-**[Recommended download · CutBrio v0.8.3 · Windows x64 + Linux x86_64 · 65.67 MB](https://github.com/rongantang2/CutBrio/releases/download/v0.8.3/CutBrio-0.8.3-Unified-AI-Windows-Linux-x64.zip)** · [Installation guide](https://github.com/rongantang2/CutBrio/releases/tag/v0.8.3) · [SHA-256](https://github.com/rongantang2/CutBrio/releases/download/v0.8.3/SHA256SUMS.txt) · [简体中文](README.zh-CN.md)
+**[Recommended download · CutBrio v0.8.4 · Windows x64 + Linux x86_64 · 66.25 MB](https://github.com/rongantang2/CutBrio/releases/download/v0.8.4/CutBrio-0.8.4-Unified-AI-Windows-Linux-x64.zip)** · [Installation guide](https://github.com/rongantang2/CutBrio/releases/tag/v0.8.4) · [SHA-256](https://github.com/rongantang2/CutBrio/releases/download/v0.8.4/SHA256SUMS.txt) · [简体中文](README.zh-CN.md)
 
-Extract the entire ZIP and read **START_HERE.md**. Leave the nested media ZIP intact. Windows supports offline editing and an optional media extension. Linux first run needs Python 3.8+ and about 73 MB from Alpine. To prepare an offline cache see Linux/THIRD_PARTY.md. [FFmpeg 9.1 source / 对应源码](https://github.com/rongantang2/CutBrio/releases/download/v0.8.3/FFmpeg-9.1-Source.zip)
+Extract the entire ZIP and read **START_HERE.md**. Leave the nested media ZIP intact. Windows supports offline editing and an optional media extension. Linux first run needs Python 3.8+ and about 73 MB from Alpine. To prepare an offline cache see Linux/THIRD_PARTY.md. [FFmpeg 9.1 source / 对应源码](https://github.com/rongantang2/CutBrio/releases/download/v0.8.4/FFmpeg-9.1-Source.zip)
 
-New single-face smoothing and slimming run locally. Both are opt-in, adjustable independently from 0 to 100, and start at 42 and 21 respectively. Check beauty.available in doctor. On Linux these effects also need glibc 2.28+, libstdc++, EGL and GLESv2.
+**New in 0.8.4** · Compare an export with its timeline using `audit`, enable `quality_guard` for frame-by-frame thumbnail checks on MP4 exports, and use `O10` to create a verified ZIP with the project and its media. MCP returns complete results by default.
 
-The v0.8.3 editor is free to use and closed source. See the package for terms and third-party notices. **[v0.7.1 is the final open-source release](https://github.com/rongantang2/CutBrio/releases/tag/v0.7.1)**. This repository preserves the previously published code and documentation. GitHub's automatic v0.8.3 source archives contain release notes and checksums only.
+Single-face smoothing and slimming run locally. Both are opt-in, adjustable independently from 0 to 100, and start at 42 and 21 respectively. Check beauty.available in doctor. On Linux these effects also need glibc 2.28+, libstdc++, EGL and GLESv2.
+
+The v0.8.4 editor is free to use and closed source. See the package for terms and third-party notices. **[v0.7.1 is the final open-source release](https://github.com/rongantang2/CutBrio/releases/tag/v0.7.1)**. This repository preserves the previously published code and documentation. GitHub's automatic v0.8.4 source archives contain release notes and checksums only.
 
 [![Codex edits three space images to music in CutBrio](docs/media/cutbrio-demo.png)](https://github.com/rongantang2/CutBrio/releases/download/v0.7.0/CutBrio-0.7.0-demo.mp4)
 
@@ -45,11 +47,11 @@ Ask Codex to run `cutbrio_demo` in a fresh Trial directory. Try asking the agent
 | Edit | [306 numbered operations](cutbrio/catalog.json), batch edits, revision checks, undo and redo |
 | Composite | [200 visual presets](docs/特效.md), keyframes, masks and transitions |
 | Caption and mix | [300 animated title templates and 80 synthesized sounds](docs/花字与音效.md), 12 extra MP3 cues on both platforms, SRT, mixing and pitch shift |
-| Review and deliver | Frame grids, WAV previews, H.264/AAC MP4, full decode check |
+| Review and deliver | Frame grids, WAV previews, H.264/AAC MP4, full decode check, timeline audit, verified project ZIP |
 
 ### Scope and privacy
 
-CutBrio 0.8.3 targets Windows x64 and Linux x86_64 and SDR BT.709 output. It runs as a CLI or a local stdio MCP server. Bring your own agent, transcripts and licensed media. Editing works offline after setup. The Windows build is unsigned.
+CutBrio 0.8.4 targets Windows x64 and Linux x86_64 and SDR BT.709 output. It runs as a CLI or a local stdio MCP server. Bring your own agent, transcripts and licensed media. Editing works offline after setup. The Windows build is unsigned.
 
 The MCP server runs with your file permissions. Tools may return local paths, images and audio to the calling client. Check the client's data policy before working with sensitive footage. Use only trusted files and projects.
 

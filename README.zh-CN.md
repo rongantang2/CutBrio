@@ -4,13 +4,15 @@
 
 从哪里切镜头、字幕怎么排，到什么时候插入配图，你都可以在自己的 Skill 里设定。Codex 根据这些规则调用 CutBrio，在 Windows 或 Linux 本地完成剪辑，保留可继续修改的多轨工程。
 
-**[推荐下载 CutBrio v0.8.3 · Windows x64 + Linux x86_64 · 65.67 MB](https://github.com/rongantang2/CutBrio/releases/download/v0.8.3/CutBrio-0.8.3-Unified-AI-Windows-Linux-x64.zip)** · [安装说明](https://github.com/rongantang2/CutBrio/releases/tag/v0.8.3) · [SHA-256](https://github.com/rongantang2/CutBrio/releases/download/v0.8.3/SHA256SUMS.txt) · [English](README.md)
+**[推荐下载 CutBrio v0.8.4 · Windows x64 + Linux x86_64 · 66.25 MB](https://github.com/rongantang2/CutBrio/releases/download/v0.8.4/CutBrio-0.8.4-Unified-AI-Windows-Linux-x64.zip)** · [安装说明](https://github.com/rongantang2/CutBrio/releases/tag/v0.8.4) · [SHA-256](https://github.com/rongantang2/CutBrio/releases/download/v0.8.4/SHA256SUMS.txt) · [English](README.md)
 
-完整解压后先读 **START_HERE.md**，保留内部媒体 ZIP。Windows 支持离线剪辑、小窗和可选完整媒体扩展。Linux 首次准备需要 Python 3.8+，从 Alpine 官方源下载并校验约 73 MB 依赖，可提前准备离线缓存，详见 Linux/THIRD_PARTY.md。 [FFmpeg 9.1 source / 对应源码](https://github.com/rongantang2/CutBrio/releases/download/v0.8.3/FFmpeg-9.1-Source.zip)
+完整解压后先读 **START_HERE.md**，保留内部媒体 ZIP。Windows 支持离线剪辑、小窗和可选完整媒体扩展。Linux 首次准备需要 Python 3.8+，从 Alpine 官方源下载并校验约 73 MB 依赖，可提前准备离线缓存，详见 Linux/THIRD_PARTY.md。 [FFmpeg 9.1 source / 对应源码](https://github.com/rongantang2/CutBrio/releases/download/v0.8.4/FFmpeg-9.1-Source.zip)
 
-新增单人磨皮和瘦脸。首次启用时磨皮 42、瘦脸 21，均可单独调节至 0–100。处理在本机完成。先检查 doctor 的 beauty.available，Linux 美颜还需要 glibc 2.28+、libstdc++、EGL 和 GLESv2。
+**0.8.4 更新** · 用 `audit` 对照工程检查成片，导出 MP4 时可开启 `quality_guard` 逐帧比对缩略图。用 `O10` 将工程和素材打包并校验，按需清理本轮临时文件。MCP 默认保留完整结果。
 
-v0.8.3 编辑器免费使用、闭源，许可与第三方声明见安装包。**[v0.7.1 是最后一个开源版本](https://github.com/rongantang2/CutBrio/releases/tag/v0.7.1)**。本仓库保留此前公开的代码和文档。GitHub 为 v0.8.3 自动生成的 Source code 归档仅含说明和校验文件。
+支持单人磨皮和瘦脸。首次启用时磨皮 42、瘦脸 21，均可单独调节至 0–100。处理在本机完成。先检查 doctor 的 beauty.available，Linux 美颜还需要 glibc 2.28+、libstdc++、EGL 和 GLESv2。
+
+v0.8.4 编辑器免费使用、闭源，许可与第三方声明见安装包。**[v0.7.1 是最后一个开源版本](https://github.com/rongantang2/CutBrio/releases/tag/v0.7.1)**。本仓库保留此前公开的代码和文档。GitHub 为 v0.8.4 自动生成的 Source code 归档仅含说明和校验文件。
 
 [![一句话让 AI 剪片，三张图加一段音乐](docs/media/cutbrio-demo.png)](https://github.com/rongantang2/CutBrio/releases/download/v0.7.0/CutBrio-0.7.0-demo.mp4)
 
@@ -49,7 +51,7 @@ sh ./Linux/cutbrio.sh start
 | 精剪与纠错 | [306 项操作](docs/编号调用.md)，支持试运行、版本核对、撤销和恢复 |
 | 画面和动画 | [200 个特效](docs/特效.md)，支持关键帧、转场、画中画和蒙版 |
 | 字幕与音效 | [300 套花字、80 个合成音效](docs/花字与音效.md)，双平台包另附 12 个 MP3，支持 SRT 和外部录音 |
-| 验收与交付 | [色彩处理](docs/色彩管理.md)、PNG 拼图、WAV、H.264/AAC MP4、解码校验 |
+| 验收与交付 | [色彩处理](docs/色彩管理.md)、PNG 拼图、WAV、H.264/AAC MP4、解码校验、成片审片和工程归档 |
 
 ### 使用前请了解
 
