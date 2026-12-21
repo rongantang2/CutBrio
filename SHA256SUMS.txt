@@ -1,0 +1,2 @@
+97e7d6ea4d9b0708456fb6833b5ef4d1ea2f148d08de3092f2af7e9aa026b60f  CutBrio-0.8.4-Unified-AI-Windows-Linux-x64.zip
+da9bcc46931febd95d90a97616a3a29daa1be1365fa8696b24651493a50b75bd  FFmpeg-9.1-Source.zip
