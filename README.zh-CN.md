@@ -2,17 +2,19 @@
 
 **把你的剪辑习惯写进 Skill，让 AI 剪出你的风格。**
 
-从哪里切镜头、字幕怎么排，到什么时候插入配图，你都可以在自己的 Skill 里设定。Codex 根据这些规则调用 CutBrio，在 Windows 或 Linux 本地完成剪辑，保留可继续修改的多轨工程。
+从哪里切镜头、字幕怎么排，到什么时候插入配图，你都可以在自己的 Skill 里设定。Codex 根据这些规则调用 CutBrio，在 Windows 本地完成剪辑，保留可继续修改的多轨工程。
 
-**[推荐下载 CutBrio v0.8.4 · Windows x64 + Linux x86_64 · 66.25 MB](https://github.com/rongantang2/CutBrio/releases/download/v0.8.4/CutBrio-0.8.4-Unified-AI-Windows-Linux-x64.zip)** · [安装说明](https://github.com/rongantang2/CutBrio/releases/tag/v0.8.4) · [SHA-256](https://github.com/rongantang2/CutBrio/releases/download/v0.8.4/SHA256SUMS.txt) · [English](README.md)
+**[下载 CutBrio 0.8.6 · Windows x64 · 285.31 MB](https://github.com/rongantang2/CutBrio/releases/download/v0.8.6-font01/CutBrio-0.8.6-Setup-AI.zip)** · [版本说明](https://github.com/rongantang2/CutBrio/releases/tag/v0.8.6-font01) · [SHA-256](https://github.com/rongantang2/CutBrio/releases/download/v0.8.6-font01/SHA256SUMS.txt) · [English](README.md)
 
-完整解压后先读 **START_HERE.md**，保留内部媒体 ZIP。Windows 支持离线剪辑、小窗和可选完整媒体扩展。Linux 首次准备需要 Python 3.8+，从 Alpine 官方源下载并校验约 73 MB 依赖，可提前准备离线缓存，详见 Linux/THIRD_PARTY.md。 [FFmpeg 9.1 source / 对应源码](https://github.com/rongantang2/CutBrio/releases/download/v0.8.4/FFmpeg-9.1-Source.zip)
+### 0.8.6 更新
 
-**0.8.4 更新** · 用 `audit` 对照工程检查成片，导出 MP4 时可开启 `quality_guard` 逐帧比对缩略图。用 `O10` 将工程和素材打包并校验，按需清理本轮临时文件。MCP 默认保留完整结果。
+- **30 款中文字体，来自 17 个家族。** 字幕和花字可选思源黑体、思源宋体、得意黑、霞鹜文楷等。按需加载，无需安装到系统。未指定新字体的工程沿用原字体设置。[查看同字号样张](docs/media/cutbrio-fonts-086.png)
+- **花字排版更清楚。** 优化小字号边缘、中文标点换行和装饰细节。保留 300 套模板的编号，旧工程重新渲染时请核对换行和装饰。
+- **口播剪辑与审片。** 可在本机保存人物美颜和调色设置，支持人像抠图。在支持的硬件上可加速解码和画面缩放。用 `smart_precheck` 集中查看工程预览和音频，用 `full_review=true` 在正式导出时检查成片。
 
-支持单人磨皮和瘦脸。首次启用时磨皮 42、瘦脸 21，均可单独调节至 0–100。处理在本机完成。先检查 doctor 的 beauty.available，Linux 美颜还需要 glibc 2.28+、libstdc++、EGL 和 GLESv2。
+> 试试这样告诉 AI：“正文字幕用思源黑体 Medium，提问卡用得意黑。先给我看两张原尺寸预览，确认没有缺字或换行问题后再导出。”
 
-v0.8.4 编辑器免费使用、闭源，许可与第三方声明见安装包。**[v0.7.1 是最后一个开源版本](https://github.com/rongantang2/CutBrio/releases/tag/v0.7.1)**。本仓库保留此前公开的代码和文档。GitHub 为 v0.8.4 自动生成的 Source code 归档仅含说明和校验文件。
+本版提供 Windows x64 安装包。Linux 用户可继续使用 [0.8.4 双平台版](https://github.com/rongantang2/CutBrio/releases/tag/v0.8.4)。编辑器免费使用、闭源，许可与第三方声明见包内文件。[FFmpeg 9.1 对应源码](https://github.com/rongantang2/CutBrio/releases/download/v0.8.6-font01/FFmpeg-9.1-Source.zip) · [最后一个开源版本 v0.7.1](https://github.com/rongantang2/CutBrio/releases/tag/v0.7.1)
 
 [![一句话让 AI 剪片，三张图加一段音乐](docs/media/cutbrio-demo.png)](https://github.com/rongantang2/CutBrio/releases/download/v0.7.0/CutBrio-0.7.0-demo.mp4)
 
@@ -26,19 +28,15 @@ Codex 等 MCP 客户端负责理解要求和选择剪法。CutBrio 在本机执�
 
 ### 试剪与接入
 
-在完整解压后的目录运行下方对应命令。start 临时使用。固定安装并接入 Codex 时将 start 换成 `configure --client codex`。确认需要切换已有服务时再加 `--replace`。重启客户端，在新会话用 cutbrio_doctor 确认生效。
-
-**Windows PowerShell**
+完整解压 ZIP 到新目录，保留内部媒体 ZIP。先读包内 **README.md**，再从解压目录打开 PowerShell。临时试用可运行
 
 ~~~powershell
-.\Windows\CutBrio.exe start
+.\CutBrio.exe start
 ~~~
 
-**Linux**
+要固定安装并接入 Codex，运行 `.\CutBrio.exe configure --client codex`。确认要替换旧连接时再加 `--replace`。刷新工具或重启客户端，在新会话中调用 `cutbrio_doctor`，核对 `build` 为 `086-font01`。
 
-~~~sh
-sh ./Linux/cutbrio.sh start
-~~~
+用 `P10` 查询 `{"kind":"bundled_fonts"}`，把选中字款的 `file` 填入字幕或花字的 `style.font`。共享工程时，另一台电脑也应使用相同的字体库。
 
 > 请先调用 cutbrio_doctor，确认 CutBrio 已就绪。用 cutbrio_demo 在当前目录新建“试剪”工程，检查时间线。从第 50 帧开始，把画中画改成椭圆，在 36 帧内将缩放从 0.32 平滑增至 0.53，保持背景和声音不变。请给我看第 42、46、49、50、51、75 帧修改前后的对比图，保留旧版，等我确认再导出修改版。
 
@@ -50,12 +48,12 @@ sh ./Linux/cutbrio.sh start
 | --- | --- |
 | 精剪与纠错 | [306 项操作](docs/编号调用.md)，支持试运行、版本核对、撤销和恢复 |
 | 画面和动画 | [200 个特效](docs/特效.md)，支持关键帧、转场、画中画和蒙版 |
-| 字幕与音效 | [300 套花字、80 个合成音效](docs/花字与音效.md)，双平台包另附 12 个 MP3，支持 SRT 和外部录音 |
+| 字幕与音效 | [300 套花字、80 个合成音效](docs/花字与音效.md)，Windows 包另附 12 个 MP3，支持 SRT 和外部录音 |
 | 验收与交付 | [色彩处理](docs/色彩管理.md)、PNG 拼图、WAV、H.264/AAC MP4、解码校验、成片审片和工程归档 |
 
 ### 使用前请了解
 
-- 当前面向 Windows x64 和 Linux x86_64，成片为 SDR BT.709。语音转写、模型服务与素材授权由调用方处理。
+- 输出色彩以工程预检和实际导出参数为准。语音转写、模型服务与素材授权由调用方处理。
 - 本机渲染与模型服务的数据使用范围不同。MCP 客户端能收到文件路径、画面和音频，连接云模型前请检查其数据设置。只连接可信客户端，只打开可信工程和媒体。
 - Windows 安装包未签名，不含用户音效目录或个人配置。安装完成后剪辑可离线执行。
 

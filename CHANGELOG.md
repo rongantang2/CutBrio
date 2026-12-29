@@ -1,5 +1,16 @@
 # Changelog
 
+## [0.8.6 · Windows x64](https://github.com/rongantang2/CutBrio/releases/tag/v0.8.6-font01) — 2026-12-29
+
+Build `086-font01` · [Download](https://github.com/rongantang2/CutBrio/releases/download/v0.8.6-font01/CutBrio-0.8.6-Setup-AI.zip) · [中文更新说明](README.zh-CN.md#086-更新)
+
+- Choose from [30 bundled Chinese font faces](docs/media/cutbrio-fonts-086.png) across 17 families. Search by name or use case with `P10` and `kind=bundled_fonts`. Selected faces load on demand.
+- Improve animated title rendering, Chinese line breaks and preview caching. Preserve template IDs and default font settings.
+- Save local portrait profiles, preview beauty and color settings, and isolate a speaker from the background.
+- Add hardware-assisted decoding and scaling on supported systems. Check the selected processing path in the export report.
+- Review previews and audio with `smart_precheck`. Use `full_review=true` to check the encoded MP4 against the timeline and verify decoding.
+- For Linux, see [v0.8.4](https://github.com/rongantang2/CutBrio/releases/tag/v0.8.4).
+
 ## 0.7.1
 
 - Resume parallel downloads, verify archives, recover damaged caches and create a complete offline ZIP for local use.
